@@ -120,7 +120,9 @@ const MobileMockup = () => (
 );
 
 /* ─── Hero ─── */
-const Hero = () => (
+const Hero = () => {
+  const navigate = useNavigate();
+  return (
   <section className="relative overflow-hidden py-20 md:py-28">
     <div className="mx-auto max-w-6xl px-6">
       <div className="flex flex-col items-center gap-12 lg:flex-row lg:gap-16">
@@ -158,7 +160,8 @@ const Hero = () => (
     <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-primary/5 blur-3xl" />
     <div className="pointer-events-none absolute -bottom-32 left-0 h-72 w-72 rounded-full bg-accent/10 blur-3xl" />
   </section>
-);
+  );
+};
 
 /* ─── Features ─── */
 const features = [

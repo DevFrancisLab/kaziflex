@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Menu, X, Home, Clock, BarChart3, User } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -14,6 +15,7 @@ const Sidebar: React.FC<{
   isMobileOpen: boolean;
   closeMobile: () => void;
 }> = ({ activeNav, setActiveNav, isMobileOpen, closeMobile }) => {
+  const navigate = useNavigate();
   const navItems = [
     { id: 'home', label: 'Home', icon: Home },
     { id: 'history', label: 'Work History', icon: Clock },
@@ -67,7 +69,10 @@ const Sidebar: React.FC<{
           </nav>
 
           <div className="border-t border-slate-700 pt-4">
-            <button className="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-800 transition-colors">
+            <button 
+              onClick={() => navigate('/')}
+              className="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-800 transition-colors"
+            >
               <span>Logout</span>
             </button>
           </div>
@@ -79,6 +84,7 @@ const Sidebar: React.FC<{
 
 // Main WorkerDashboard Component
 const WorkerDashboard: React.FC = () => {
+  const navigate = useNavigate();
   const [activeNav, setActiveNav] = useState('home');
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
@@ -179,13 +185,6 @@ const WorkerDashboard: React.FC = () => {
             {activeNav === 'home' && (
               <div className="space-y-6">
                 <TodaysWorkCard hourlyRate={15} />
-                <WorkHistoryTable records={mockWorkHistory} />
-                <SummaryStats
-                  totalHours={totalHours}
-                  totalEarnings={totalEarnings}
-                  verifiedTasks={verifiedCount}
-                  pendingTasks={pendingCount}
-                />
               </div>
             )}
 
@@ -207,36 +206,117 @@ const WorkerDashboard: React.FC = () => {
             )}
 
             {activeNav === 'profile' && (
-              <Card>
-                <CardHeader>
-                  <CardTitle>User Profile</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    <div className="flex items-center space-x-4">
-                      <div className="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full" />
-                      <div>
-                        <h3 className="text-xl font-bold text-slate-900">John Doe</h3>
-                        <p className="text-slate-600">Software Developer</p>
+              <div className="space-y-6">
+                {/* Profile Header Card */}
+                <Card>
+                  <CardContent className="pt-6">
+                    <div className="flex flex-col md:flex-row items-center md:items-start space-y-4 md:space-y-0 md:space-x-6">
+                      <div className="w-24 h-24 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex-shrink-0" />
+                      <div className="flex-1 text-center md:text-left">
+                        <h2 className="text-3xl font-bold text-slate-900 mb-1">Grace Wanjiru</h2>
+                        <p className="text-lg text-blue-600 font-semibold mb-2">Domestic Worker</p>
+                        <div className="flex items-center justify-center md:justify-start space-x-2">
+                          <Badge className="bg-green-100 text-green-800 border-green-300">Verified</Badge>
+                          <Badge className="bg-yellow-100 text-yellow-800 border-yellow-300">4.9★ Rating</Badge>
+                        </div>
                       </div>
                     </div>
-                    <div className="border-t pt-4 space-y-3">
+                  </CardContent>
+                </Card>
+
+                {/* Contact Information */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Contact Information</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <p className="text-sm text-slate-600">Email</p>
-                        <p className="font-medium text-slate-900">john.doe@example.com</p>
+                        <p className="text-sm text-slate-600 font-medium mb-1">Email</p>
+                        <p className="text-slate-900">grace.wanjiru@example.com</p>
                       </div>
                       <div>
-                        <p className="text-sm text-slate-600">Department</p>
-                        <p className="font-medium text-slate-900">Engineering</p>
+                        <p className="text-sm text-slate-600 font-medium mb-1">Phone</p>
+                        <p className="text-slate-900">+254 712 345 678</p>
                       </div>
                       <div>
-                        <p className="text-sm text-slate-600">Joined</p>
-                        <p className="font-medium text-slate-900">January 15, 2024</p>
+                        <p className="text-sm text-slate-600 font-medium mb-1">Location</p>
+                        <p className="text-slate-900">Nairobi, Kenya</p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-slate-600 font-medium mb-1">Timezone</p>
+                        <p className="text-slate-900">EAT (UTC+3)</p>
                       </div>
                     </div>
-                  </div>
-                </CardContent>
-              </Card>
+                  </CardContent>
+                </Card>
+
+                {/* Professional Information */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Professional Information</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div>
+                      <p className="text-sm text-slate-600 font-medium mb-1">Specializations</p>
+                      <div className="flex flex-wrap gap-2 mt-2">
+                        <Badge variant="outline">Cleaning</Badge>
+                        <Badge variant="outline">Cooking</Badge>
+                        <Badge variant="outline">Laundry</Badge>
+                        <Badge variant="outline">Caregiving</Badge>
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-sm text-slate-600 font-medium mb-1">Hourly Rate</p>
+                      <p className="text-2xl font-bold text-yellow-600">$15/hour</p>
+                    </div>
+                    <div>
+                      <p className="text-sm text-slate-600 font-medium mb-1">Member Since</p>
+                      <p className="text-slate-900">January 15, 2024</p>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Account Statistics */}
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Account Statistics</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                      <div className="text-center p-3 bg-blue-50 rounded-lg">
+                        <p className="text-sm text-slate-600 font-medium">Total Hours</p>
+                        <p className="text-2xl font-bold text-blue-600">268.5</p>
+                      </div>
+                      <div className="text-center p-3 bg-yellow-50 rounded-lg">
+                        <p className="text-sm text-slate-600 font-medium">Total Earned</p>
+                        <p className="text-2xl font-bold text-yellow-600">$4,027</p>
+                      </div>
+                      <div className="text-center p-3 bg-green-50 rounded-lg">
+                        <p className="text-sm text-slate-600 font-medium">Jobs Completed</p>
+                        <p className="text-2xl font-bold text-green-600">47</p>
+                      </div>
+                      <div className="text-center p-3 bg-purple-50 rounded-lg">
+                        <p className="text-sm text-slate-600 font-medium">Verified Jobs</p>
+                        <p className="text-2xl font-bold text-purple-600">45</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Account Actions */}
+                <div className="flex gap-3">
+                  <Button className="flex-1 bg-blue-600 hover:bg-blue-700">Edit Profile</Button>
+                  <Button variant="outline" className="flex-1">Change Password</Button>
+                  <Button 
+                    variant="outline" 
+                    className="flex-1 text-red-600 hover:text-red-700"
+                    onClick={() => navigate('/')}
+                  >
+                    Logout
+                  </Button>
+                </div>
+              </div>
             )}
           </div>
         </main>
