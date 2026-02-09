@@ -1,10 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { Clock, ShieldCheck, Lock, CalendarDays, ClipboardList, UserCheck, Award, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 /* ─── Navbar ─── */
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
   const links = [
     { label: "Features", href: "#features" },
     { label: "How It Works", href: "#how-it-works" },
@@ -25,8 +27,8 @@ const Navbar = () => {
               {l.label}
             </a>
           ))}
-          <Button asChild size="sm">
-            <a href="#cta">Get Started</a>
+          <Button size="sm" onClick={() => navigate("/dashboard")}>
+            Get Started
           </Button>
         </div>
 
@@ -44,8 +46,11 @@ const Navbar = () => {
               {l.label}
             </a>
           ))}
-          <Button asChild size="sm" className="w-full">
-            <a href="#cta" onClick={() => setOpen(false)}>Get Started</a>
+          <Button size="sm" className="w-full" onClick={() => {
+            navigate("/dashboard");
+            setOpen(false);
+          }}>
+            Get Started
           </Button>
         </div>
       )}
@@ -131,8 +136,8 @@ const Hero = () => (
             KaziFlex helps domestic workers log tasks, get verified, and build a proof-of-labor history.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4 lg:justify-start">
-            <Button size="lg" asChild className="rounded-full px-8 shadow-lg shadow-primary/25 transition-all hover:shadow-xl hover:shadow-primary/30">
-              <a href="#cta">Get Started</a>
+            <Button size="lg" className="rounded-full px-8 shadow-lg shadow-primary/25 transition-all hover:shadow-xl hover:shadow-primary/30" onClick={() => navigate("/dashboard")}>
+              Get Started
             </Button>
             <Button size="lg" variant="outline" asChild className="rounded-full px-8">
               <a href="#how-it-works">Learn More</a>
